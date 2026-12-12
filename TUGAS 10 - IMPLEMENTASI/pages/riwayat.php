@@ -1,5 +1,0 @@
-<?php // pages/riwayat.php - Riwayat transaksi dan pencarian
- $k = $_GET['k'] ?? ''; ?>
-<div class="card"><form><input type="hidden" name="p" value="riwayat"><input name="k" placeholder="Cari no. transaksi / pelanggan" value="<?= e($k) ?>"></form><div class="w"><table><tr><th>No</th><th>Pelanggan</th><th>Mulai</th><th>Durasi</th><th>Total</th><th>Status</th><th>Denda</th><th></th></tr>
-<?php foreach (array_filter(q("SELECT t.*,p.nama pel,r.denda FROM transaksi t JOIN pelanggan p ON p.id=t.pelanggan_id LEFT JOIN pengembalian r ON r.transaksi_id=t.id WHERE t.id=? OR p.nama LIKE ? ORDER BY t.id DESC", [(int)$k, "%$k%"])->fetchAll(), fn($t) => !($_GET['s'] ?? '') || st($t) == $_GET['s']) as $t)
-  echo "<tr><td>#{$t['id']}</td><td>" . e($t['pel']) . "</td><td>{$t['tanggal_mulai']}</td><td>{$t['durasi_hari']} hr</td><td>" . rp($t['total_biaya']) . "</td><td>" . badge($t) . "</td><td>" . ($t['denda'] === null ? '-' : rp($t['denda'])) . "</td><td><a class='btn' href='?p=nota&id={$t['id']}'>Nota</a></td></tr>" ?></table></div></div>
