@@ -63,4 +63,4 @@ Relasi: pelanggan 1-* transaksi · kasir 1-* transaksi · transaksi 1-1..* detai
 Kata sandi `password_hash`, query PDO *prepared statement*, keluaran di-escape, kontrol akses per peran, unggah gambar divalidasi (JPG/PNG/WEBP, maks. 2 MB), penyimpanan transaksi memakai transaksi database agar stok tetap konsisten. Pada jaringan publik gunakan HTTPS dan user MySQL khusus.
 
 ## Dokumen terkait
-Tautan Google Drive (kode, diagram, dokumen rancangan): `[tempel tautan di sini]`
+Tautan Google Drive
